@@ -1,0 +1,38 @@
+---
+interface ResultItem {
+  title: string;
+  value: string;
+  description: string;
+}
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  items: ResultItem[];
+}
+
+const {
+  eyebrow = "Resultados e sinais de prova",
+  title = "Indicadores e marcos que sustentam a confianca antes da conversa.",
+  items,
+} = Astro.props;
+---
+
+<section class="py-20">
+  <div class="site-container space-y-10">
+    <div class="space-y-4">
+      <span class="eyebrow">{eyebrow}</span>
+      <h2>{title}</h2>
+    </div>
+
+    <div class="grid gap-5 lg:grid-cols-3">
+      {items.map((item) => (
+        <article class="section-card bg-surface-section">
+          <p class="text-sm font-semibold uppercase tracking-[0.16em] text-ink-500">{item.title}</p>
+          <p class="mt-4 font-display text-4xl font-bold tracking-[-0.04em] text-ink-900">{item.value}</p>
+          <p class="mt-4 text-sm leading-6">{item.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

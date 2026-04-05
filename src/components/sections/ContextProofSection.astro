@@ -1,0 +1,59 @@
+---
+import { withBase } from "../../utils/paths";
+
+interface ProofStory {
+  image: string;
+  alt: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+}
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  items: ProofStory[];
+}
+
+const {
+  eyebrow = "Prova contextual",
+  title = "Quando a evidencia visual conversa com o contexto da frente, a confianca sobe com menos esforco.",
+  description = "A ideia aqui nao e apenas mostrar imagem real. E fazer a imagem sustentar a leitura comercial e tecnica da pagina.",
+  items,
+} = Astro.props;
+---
+
+<section class="py-16 lg:py-20">
+  <div class="site-container space-y-10">
+    <div class="grid gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
+      <div class="space-y-4">
+        <span class="eyebrow">{eyebrow}</span>
+        <h2>{title}</h2>
+      </div>
+      <p class="max-w-content-reading">{description}</p>
+    </div>
+
+    <div class="grid gap-6 lg:grid-cols-2">
+      {items.map((item) => (
+        <article class="evidence-card">
+          <div class="media-frame">
+            <img
+              src={withBase(item.image)}
+              alt={item.alt}
+              width="720"
+              height="1280"
+              loading="lazy"
+              class="aspect-[16/10] w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
+            />
+          </div>
+          <div class="space-y-3">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-brand-primary">{item.eyebrow}</p>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,20 @@
+---
+interface Props {
+  phoneHref: string;
+}
+
+const { phoneHref } = Astro.props;
+---
+
+<a
+  href={`https://wa.me/${phoneHref}`}
+  target="_blank"
+  rel="noreferrer"
+  class="fixed bottom-5 right-5 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-ink-900 shadow-emphasis transition-transform duration-200 hover:-translate-y-0.5 md:h-auto md:w-auto md:gap-2 md:px-5 md:py-4"
+  aria-label="Falar com a Autha no WhatsApp"
+>
+  <svg aria-hidden="true" viewBox="0 0 24 24" class="h-6 w-6 fill-current">
+    <path d="M19.05 4.94A9.86 9.86 0 0 0 12.02 2a9.94 9.94 0 0 0-8.6 14.92L2 22l5.23-1.37A9.94 9.94 0 0 0 12.02 22C17.53 22 22 17.54 22 12.03a9.86 9.86 0 0 0-2.95-7.09Zm-7.03 15.38a8.3 8.3 0 0 1-4.22-1.15l-.3-.18-3.1.81.83-3.02-.2-.31a8.28 8.28 0 1 1 6.99 3.85Zm4.56-6.22c-.25-.13-1.48-.73-1.71-.81-.23-.08-.4-.13-.57.12-.17.25-.65.81-.8.97-.15.17-.29.19-.54.06-.25-.13-1.05-.39-2-.1-.74-.57-1.23-1.28-1.37-1.53-.14-.25-.01-.39.11-.52.11-.11.25-.29.38-.44.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.57-1.37-.78-1.87-.21-.49-.42-.42-.57-.43h-.49c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.43 1.02 2.6c.13.17 1.77 2.69 4.29 3.77.6.26 1.07.42 1.43.54.6.19 1.14.16 1.57.1.48-.07 1.48-.6 1.69-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z" />
+  </svg>
+  <span class="hidden text-sm font-semibold md:inline">WhatsApp</span>
+</a>

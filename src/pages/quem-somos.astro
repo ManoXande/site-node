@@ -1,0 +1,170 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContactBand from "../components/sections/ContactBand.astro";
+import {
+  founders,
+  institutionalPillars,
+  institutionalSignals,
+  institutionalTrajectory,
+  operatingPrinciples,
+  positioningManifesto,
+} from "../data/site";
+import { stats } from "../data/stats";
+import { withBase } from "../utils/paths";
+---
+
+<BaseLayout
+  title="Quem Somos | Autha Engenharia"
+  description="Origem, filosofia e experiencia da Autha Engenharia e Mapeamento."
+  image="/assets/images/regularizacao-hero.webp"
+>
+  <section class="page-hero">
+    <div class="site-container grid gap-10 lg:grid-cols-[0.95fr_1.05fr]">
+      <div class="space-y-5">
+        <span class="eyebrow">Origem e filosofia</span>
+        <h1>Uma empresa criada para enxergar o territorio de forma mais completa.</h1>
+        <p class="max-w-content-reading text-lg">
+          O nome Autha nasce da ideia de corrigir distorcoes de leitura. Essa logica atravessa a forma como a empresa
+          atua: engenharia com visao sistemica, criterio e responsabilidade patrimonial.
+        </p>
+      </div>
+      <div class="technical-panel min-h-[320px]">
+        <div class="relative flex h-full flex-col justify-between gap-8">
+          <div class="space-y-4">
+            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-ink-500">{positioningManifesto.eyebrow}</p>
+            <h2 class="text-[clamp(1.6rem,3vw,2.2rem)]">{positioningManifesto.title}</h2>
+            <p class="max-w-content-reading">{positioningManifesto.description}</p>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            {stats.slice(0, 4).map((stat) => (
+              <article class="mini-metric">
+                <p class="stat-value text-[2rem]">{stat.value}</p>
+                <p class="mt-2 text-sm text-ink-500">{stat.label}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-20">
+    <div class="site-container grid gap-6 lg:grid-cols-2">
+      {founders.map((founder) => (
+        <article class="section-card">
+          <h2 class="text-[clamp(1.5rem,3vw,2rem)]">{founder.name}</h2>
+          <p class="mt-2 text-sm font-semibold uppercase tracking-[0.14em] text-ink-500">{founder.role}</p>
+          <p class="mt-5">{founder.summary}</p>
+          <p class="editorial-note mt-4">{founder.approach}</p>
+          <div class="mt-6 grid gap-3">
+            {founder.signals.map((signal) => (
+              <div class="rounded-[1rem] border border-ink-900/10 bg-surface-section px-4 py-3 text-sm font-medium text-ink-700">
+                {signal}
+              </div>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-surface-section py-20">
+    <div class="site-container grid gap-10 lg:grid-cols-[0.84fr_1.16fr] lg:items-end">
+      <div class="space-y-4">
+        <span class="eyebrow">Tese institucional</span>
+        <h2>O premium da Autha esta mais perto de seriedade metodologica do que de exibicao corporativa.</h2>
+      </div>
+      <div class="space-y-6">
+        <p class="max-w-content-reading">
+          A empresa foi desenhada para operar nos pontos em que medicao simples, projeto isolado ou leitura burocratica deixam de ser suficientes. Isso exige repertorio tecnico, firmeza conceitual e uma postura menos ansiosa.
+        </p>
+        <div class="grid gap-4 sm:grid-cols-3">
+          {positioningManifesto.notes.map((note) => (
+            <article class="signal-card">
+              <p>{note}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="site-container grid gap-8 lg:grid-cols-[0.82fr_1.18fr]">
+      <div class="space-y-4">
+        <span class="eyebrow">Onde essa visao foi formada</span>
+        <h2>A autoridade da Autha vem de repertorios que normalmente aparecem separados no mercado.</h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2">
+        {institutionalTrajectory.map((item) => (
+          <article class="section-card">
+            <h3>{item.title}</h3>
+            <p class="mt-4">{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface-section py-20">
+    <div class="site-container grid gap-8 lg:grid-cols-[0.82fr_1.18fr]">
+      <div class="space-y-4">
+        <span class="eyebrow">O que sustenta a Autha</span>
+        <h2>A autoridade da empresa nao nasce de um discurso grande. Nasce de como ela organiza a leitura.</h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-3">
+        {institutionalPillars.map((pillar) => (
+          <article class="signal-card">
+            <h3>{pillar.title}</h3>
+            <p class="mt-4">{pillar.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="site-container grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+      <div class="space-y-4">
+        <span class="eyebrow">Como a Autha trabalha</span>
+        <h2>A diferenca da empresa aparece no jeito de conduzir o caso, nao apenas nas ferramentas que usa.</h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-3">
+        {operatingPrinciples.map((item) => (
+          <article class="section-card">
+            <h3>{item.title}</h3>
+            <p class="mt-4">{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface-section py-20">
+    <div class="site-container grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+      <div class="space-y-5">
+        <span class="eyebrow">Sinais de confianca</span>
+        <h2>O mercado percebe a Autha como diferente quando esses sinais aparecem juntos.</h2>
+        <div class="media-frame">
+          <img
+            src={withBase("/assets/proof/levantamento-campo.webp")}
+            alt="Profissional da Autha em operacao de campo."
+            width="720"
+            height="960"
+            loading="lazy"
+            class="aspect-[16/11] w-full object-cover"
+          />
+        </div>
+      </div>
+      <div class="grid gap-4 md:grid-cols-2">
+        {institutionalSignals.map((signal) => (
+          <article class="section-card">
+            <p>{signal}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactBand />
+</BaseLayout>

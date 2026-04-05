@@ -1,0 +1,175 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { services } from "../data/services";
+import { contactChecklist, contactExpectations, siteData } from "../data/site";
+---
+
+<BaseLayout
+  title="Contato | Autha Engenharia"
+  description="Entre em contato com a Autha para enquadrar seu caso e definir o melhor caminho tecnico."
+  hideFloatingWhatsApp={true}
+>
+  <section class="page-hero">
+    <div class="site-container grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+      <div class="space-y-5">
+        <span class="eyebrow">Contato consultivo</span>
+        <h1>Fale com a Autha para enquadrar o caso com criterio.</h1>
+        <p class="max-w-content-reading text-lg">
+          O primeiro contato serve para entender contexto, identificar a frente correta e reduzir incerteza antes do proximo passo.
+        </p>
+        <div class="section-card space-y-3">
+          <p class="text-sm font-semibold uppercase tracking-[0.14em] text-ink-500">WhatsApp</p>
+          <a class="text-xl font-semibold text-ink-900" href={`https://wa.me/${siteData.phoneHref}`} target="_blank" rel="noreferrer">
+            {siteData.phoneDisplay}
+          </a>
+          <p>{siteData.address}</p>
+          <p>{siteData.email}</p>
+        </div>
+      </div>
+
+      <form class="section-card grid gap-5" aria-label="Formulario de contato" data-whatsapp-form data-whatsapp-number={siteData.phoneHref}>
+        <div class="rounded-2xl border border-brand-primary/20 bg-brand-primary/10 px-4 py-4 text-sm leading-6 text-ink-700">
+          Ao enviar, o site abre o WhatsApp com sua mensagem estruturada para acelerar o enquadramento inicial.
+        </div>
+        <div class="sr-only" aria-hidden="true">
+          <label for="website">Website</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <div class="grid gap-2">
+          <label class="text-sm font-semibold text-ink-900" for="name">Nome</label>
+          <input class="rounded-xl bg-transparent border border-white/10 px-4 py-3 text-base text-white outline-none ring-0 transition focus:border-brand-primary" id="name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="grid gap-2">
+          <label class="text-sm font-semibold text-ink-900" for="email">Email</label>
+          <input class="rounded-xl bg-transparent border border-white/10 px-4 py-3 text-base text-white outline-none ring-0 transition focus:border-brand-primary" id="email" name="email" type="email" autocomplete="email" />
+        </div>
+        <div class="grid gap-2">
+          <label class="text-sm font-semibold text-ink-900" for="phone">Telefone</label>
+          <input class="rounded-xl bg-transparent border border-white/10 px-4 py-3 text-base text-white outline-none ring-0 transition focus:border-brand-primary" id="phone" name="phone" type="tel" autocomplete="tel" required />
+        </div>
+        <div class="grid gap-2">
+          <label class="text-sm font-semibold text-ink-900" for="service">Tipo de servico</label>
+          <select class="rounded-xl bg-transparent border border-white/10 px-4 py-3 text-base text-white outline-none transition focus:border-brand-primary" id="service" name="service">
+            {services.map((service) => (
+              <option>{service.name}</option>
+            ))}
+          </select>
+        </div>
+        <div class="grid gap-2">
+          <label class="text-sm font-semibold text-ink-900" for="message">Contexto do caso</label>
+          <textarea class="min-h-[160px] bg-transparent rounded-xl border border-white/10 px-4 py-3 text-base text-white outline-none transition focus:border-brand-primary" id="message" name="message" required></textarea>
+        </div>
+        <button class="btn-primary" type="submit" data-submit-button>Enviar e abrir WhatsApp</button>
+        <p class="text-sm text-ink-500" aria-live="polite" data-form-feedback></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="pb-20">
+    <div class="site-container grid gap-8 lg:grid-cols-[0.84fr_1.16fr]">
+      <div class="space-y-4">
+        <span class="eyebrow">O que trazer para a conversa</span>
+        <h2>Quanto melhor o enquadramento inicial, mais rapido a Autha identifica a frente correta.</h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2">
+        <article class="section-card">
+          <p class="text-sm font-semibold uppercase tracking-[0.14em] text-ink-500">Leve isso junto</p>
+          <div class="mt-4 grid gap-3">
+            {contactChecklist.map((item) => (
+              <p class="rounded-2xl border border-white/5 bg-[#0A0A0A] px-4 py-4 text-sm leading-6 text-white">{item}</p>
+            ))}
+          </div>
+        </article>
+        <article class="section-card">
+          <p class="text-sm font-semibold uppercase tracking-[0.14em] text-ink-500">O que voce recebe</p>
+          <div class="mt-4 grid gap-3">
+            {contactExpectations.map((item) => (
+              <p class="rounded-2xl border border-brand-primary/15 bg-brand-primary/10 px-4 py-4 text-sm leading-6 text-ink-700">{item}</p>
+            ))}
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    const form = document.querySelector("[data-whatsapp-form]");
+    const feedback = document.querySelector("[data-form-feedback]");
+
+    if (form instanceof HTMLFormElement) {
+      const whatsappNumber = form.dataset.whatsappNumber || "";
+      const submitButton = form.querySelector("[data-submit-button]");
+
+      const buildWhatsAppUrl = ({ name, email, phone, service, message }) => {
+        const whatsappMessage = [
+          "Ola, Autha. Gostaria de enquadrar meu caso.",
+          "",
+          `Nome: ${name}`,
+          email ? `Email: ${email}` : null,
+          `Telefone: ${phone}`,
+          `Servico: ${service}`,
+          "",
+          "Contexto:",
+          message,
+        ]
+          .filter(Boolean)
+          .join("\n");
+
+        return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+      };
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const formData = new FormData(form);
+        const name = String(formData.get("name") || "").trim();
+        const email = String(formData.get("email") || "").trim();
+        const phone = String(formData.get("phone") || "").trim();
+        const service = String(formData.get("service") || "").trim();
+        const message = String(formData.get("message") || "").trim();
+        const website = String(formData.get("website") || "").trim();
+
+        if (!name || !phone || !service || !message) {
+          if (feedback) {
+            feedback.textContent = "Preencha os campos obrigatorios para montar a mensagem.";
+          }
+          return;
+        }
+
+        const whatsappUrl = buildWhatsAppUrl({ name, email, phone, service, message });
+        const defaultButtonLabel = submitButton instanceof HTMLElement ? submitButton.textContent : "";
+
+        if (submitButton instanceof HTMLButtonElement) {
+          submitButton.disabled = true;
+          submitButton.textContent = "Abrindo...";
+        }
+
+        if (feedback) {
+          feedback.textContent = "Preparando o WhatsApp...";
+        }
+
+        try {
+          if (website) {
+            throw new Error("Honeypot preenchido.");
+          }
+
+          if (feedback) {
+            feedback.textContent = "Abrindo o WhatsApp...";
+          }
+
+          window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+          form.reset();
+        } catch (error) {
+          if (feedback) {
+            feedback.textContent = "Nao foi possivel abrir o WhatsApp automaticamente. Tente novamente em instantes.";
+          }
+        } finally {
+          if (submitButton instanceof HTMLButtonElement) {
+            submitButton.disabled = false;
+            submitButton.textContent = defaultButtonLabel || "Enviar e abrir WhatsApp";
+          }
+        }
+      });
+    }
+  </script>
+</BaseLayout>

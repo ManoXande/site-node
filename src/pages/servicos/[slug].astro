@@ -1,0 +1,262 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ContactBand from "../../components/sections/ContactBand.astro";
+import ContextProofSection from "../../components/sections/ContextProofSection.astro";
+import WorkflowSection from "../../components/sections/WorkflowSection.astro";
+import { buildServiceSchema } from "../../data/seo";
+import { services } from "../../data/services";
+import { technologies } from "../../data/technologies";
+import { siteData } from "../../data/site";
+import { withBase } from "../../utils/paths";
+
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+const relatedServices = services.filter((item) => item.slug !== service.slug).slice(0, 2);
+const pageAnchors = [
+  { href: "#contexto", label: "Contexto" },
+  { href: "#entrega", label: "Entrega" },
+  { href: "#riscos", label: "Em jogo" },
+  { href: "#escopo", label: "Escopo" },
+  { href: "#provas", label: "Provas" },
+  { href: "#tecnologia", label: "Tecnologia" },
+  { href: "#faq", label: "FAQ" },
+  { href: "#contato", label: "Contato" },
+];
+---
+
+<BaseLayout
+  title={`${service.name} | Autha Engenharia`}
+  description={service.summary}
+  image={service.heroImage}
+  schema={buildServiceSchema(service)}
+>
+  <section class="page-hero">
+    <div class="site-container grid gap-10 lg:grid-cols-[1fr_0.95fr] lg:items-center">
+      <div class="space-y-6">
+        <span class="eyebrow">{service.eyebrow}</span>
+        <div class="space-y-4">
+          <h1>{service.name}</h1>
+          <p class="max-w-content-reading text-lg">{service.lead}</p>
+        </div>
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <a class="btn-primary" href={siteData.whatsAppUrl} target="_blank" rel="noreferrer">{service.cta}</a>
+          <a class="btn-secondary" href={withBase("/contato/")}>Abrir formulario</a>
+        </div>
+      </div>
+
+      <div class="technical-panel p-6">
+        <img src={withBase(service.heroImage)} alt="" class="h-full min-h-[320px] w-full rounded-[1.5rem] object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-ink-900/5 bg-surface-section py-5">
+    <div class="site-container grid gap-4 lg:grid-cols-[0.72fr_1.28fr] lg:items-center">
+      <div class="space-y-1">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-ink-500">Mapa da pagina</p>
+        <p class="text-sm text-ink-500">Uma leitura mais profunda funciona melhor quando a navegacao nao vira atrito.</p>
+      </div>
+      <nav class="anchor-strip lg:flex-wrap lg:overflow-visible lg:pb-0" aria-label="Navegacao interna da pagina de servico">
+        {pageAnchors.map((anchor) => (
+          <a class="anchor-chip" href={anchor.href}>{anchor.label}</a>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  <section id="contexto" class="pb-16 lg:pb-20">
+    <div class="site-container grid gap-10 lg:grid-cols-[0.78fr_1.22fr]">
+      <div class="space-y-4">
+        <span class="eyebrow">Quando essa frente tende a ser a correta</span>
+        <h2>Antes de falar em escopo, a Autha enquadra o contexto para evitar resposta padrao.</h2>
+      </div>
+      <div class="grid grid-cols-2 gap-5 lg:grid-cols-3">
+        {service.fitCases.map((item) => (
+          <article class="signal-card">
+            <p>{item}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="entrega" class="py-16 lg:py-20">
+    <div class="site-container grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+      <div class="space-y-4">
+        <span class="eyebrow">O que esta frente entrega</span>
+        <h2>{service.summary}</h2>
+      </div>
+      <div class="space-y-6">
+        <div class="grid gap-5 sm:grid-cols-2">
+          {service.narrative.map((paragraph) => (
+            <article class="section-card">
+              <p>{paragraph}</p>
+            </article>
+          ))}
+        </div>
+        <div class="rounded-[1.5rem] border border-ink-900/10 bg-surface-section p-6 shadow-soft md:p-8">
+          <p class="text-sm font-semibold uppercase tracking-[0.16em] text-ink-500">Perfis que mais procuram esta frente</p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            {service.audiences.map((audience) => (
+              <span class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white">
+                {audience}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="riscos" class="bg-surface-section py-16 lg:py-20">
+    <div class="site-container grid gap-10 lg:grid-cols-[0.78fr_1.22fr]">
+      <div class="space-y-4">
+        <span class="eyebrow">O que costuma estar em jogo</span>
+        <h2>O custo de tratar esta frente de forma superficial costuma aparecer depois, e mais caro.</h2>
+      </div>
+      <div class="grid grid-cols-2 gap-5 lg:grid-cols-3">
+        {service.stakes.map((item) => (
+          <article class="signal-card">
+            <p>{item}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="escopo" class="py-16 lg:py-20">
+    <div class="site-container grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+      <div class="space-y-4">
+        <span class="eyebrow">Escopo tecnico</span>
+        <h2>O trabalho precisa cobrir mais do que uma unica tarefa para realmente mover o caso.</h2>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2">
+        {service.subservices.map((item) => (
+          <article class="section-card">
+            <p class="text-sm font-semibold uppercase tracking-[0.16em] text-ink-500">Subservico</p>
+            <h3 class="mt-4">{item}</h3>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface-section py-16 lg:py-20">
+    <div class="site-container grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+      <div class="space-y-4">
+        <span class="eyebrow">Diferenciais da Autha</span>
+        <h2>Profundidade tecnica com criterio de decisao, nao apenas execucao.</h2>
+      </div>
+      <div class="grid grid-cols-2 gap-5 lg:grid-cols-3">
+        {service.highlights.map((item) => (
+          <article class="section-card bg-[linear-gradient(180deg,_rgba(255,255,255,0.03),_rgba(255,255,255,0.01))]">
+            <p class="text-sm font-semibold uppercase tracking-[0.14em] text-ink-500">Autha</p>
+            <p class="mt-4 text-base text-ink-700">{item}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <WorkflowSection
+    eyebrow="Como essa frente avanca"
+    title="Da leitura tecnica ao encaminhamento seguro, a Autha organiza o processo para reduzir ruido e aumentar clareza."
+    description={service.lead}
+  />
+
+  <div id="provas">
+    <ContextProofSection
+      title="A prova visual desta frente precisa sustentar o raciocinio tecnico, nao apenas ilustrar o servico."
+      description="Os registros de campo e operacao entram aqui como evidencias de criterio, captura e controle tecnico aplicados ao contexto desta frente."
+      items={service.proofStories}
+    />
+  </div>
+
+  <section class="py-16 lg:py-20">
+    <div class="site-container grid gap-10 lg:grid-cols-[0.82fr_1.18fr]">
+      <div class="space-y-10">
+        <div class="space-y-4">
+          <span class="eyebrow">Provas e numeros</span>
+          <h2>Indicadores e sinais que reforcam confianca antes do contato.</h2>
+        </div>
+        <div class="grid grid-cols-2 gap-5 lg:grid-cols-3">
+          {service.proofPoints.map((point) => (
+            <article class="stat-card">
+              <p class="stat-value">{point.value}</p>
+              <p class="mt-2 text-sm text-ink-500">{point.label}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-1">
+        {service.references.map((reference) => (
+          <article class="section-card">
+            <p class="text-sm font-semibold uppercase tracking-[0.16em] text-ink-500">Referencia</p>
+            <h3 class="mt-4">{reference.title}</h3>
+            <p class="mt-3">{reference.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="tecnologia" class="bg-surface-section py-16 lg:py-20">
+    <div class="site-container grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+      <div class="space-y-4">
+        <span class="eyebrow">Tecnologias e criterio</span>
+        <h2>Ferramenta so importa quando melhora leitura, decisao e defesa tecnica.</h2>
+        <p class="max-w-content-reading">
+          Esta frente se apoia em metodo e tecnologia aplicada para sustentar decisao com mais profundidade.
+        </p>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2">
+        {technologies.slice(0, 4).map((technology) => (
+          <article class="section-card">
+            <h3>{technology.name}</h3>
+            <p class="mt-3 text-sm leading-6">{technology.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="bg-surface-section py-16 lg:py-20">
+    <div class="site-container grid gap-6">
+      <div class="space-y-4">
+        <span class="eyebrow">Perguntas frequentes</span>
+        <h2>Objecoes reais que precisam ser respondidas com clareza.</h2>
+      </div>
+      {service.faqs.map((faq) => (
+        <details class="section-card">
+          <summary class="cursor-pointer list-none text-lg font-semibold text-ink-900">{faq.question}</summary>
+          <p class="mt-4 max-w-content-reading">{faq.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="py-16 lg:py-20">
+    <div class="site-container grid gap-6 md:grid-cols-2">
+      {relatedServices.map((item) => (
+        <article class="section-card flex h-full flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <span class="text-xs font-semibold uppercase tracking-[0.16em] text-ink-500">{item.eyebrow}</span>
+            <h2 class="text-[clamp(1.5rem,3vw,2rem)]">{item.name}</h2>
+            <p>{item.summary}</p>
+          </div>
+          <a class="btn-secondary" href={withBase(`/servicos/${item.slug}/`)}>Explorar frente relacionada</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <div id="contato">
+    <ContactBand title={service.cta} />
+  </div>
+</BaseLayout>

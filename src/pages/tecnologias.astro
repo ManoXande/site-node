@@ -1,0 +1,168 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContactBand from "../components/sections/ContactBand.astro";
+import ProofGallerySection from "../components/sections/ProofGallerySection.astro";
+import {
+  authaGridPipeline,
+  technologies,
+  technologyDecisionLayers,
+  technologyOutcomes,
+  technologyProofMetrics,
+  technologyStack,
+} from "../data/technologies";
+import { withBase } from "../utils/paths";
+---
+
+<BaseLayout
+  title="Tecnologias | Autha Engenharia"
+  description="Tecnologia aplicada como metodo, prova e capacidade de leitura territorial."
+  image={withBase("/assets/images/mapeamento-hero.webp")}
+>
+  <section class="page-hero">
+    <div class="site-container grid gap-10 lg:grid-cols-[0.95fr_1.05fr]">
+      <div class="space-y-5">
+        <span class="eyebrow">Metodo aplicado</span>
+        <h1>Tecnologia entra para melhorar decisao, nao para parecer sofisticada.</h1>
+        <p class="max-w-content-reading text-lg">
+          AuthaGrid, LiDAR, drone e GNSS funcionam como estrutura de leitura e criterio. O valor esta no
+          que isso permite decidir melhor.
+        </p>
+      </div>
+      <div class="technical-panel min-h-[320px]">
+        <div class="relative flex h-full flex-col justify-between gap-8">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-ink-500">AuthaGrid</p>
+            <h2 class="mt-4 text-[clamp(1.6rem,3vw,2.2rem)]">Metodo proprietario para leitura territorial mais profunda.</h2>
+          </div>
+          <p class="max-w-content-reading">
+            O papel do AuthaGrid no site e provar sofisticacao metodologica, nao vender um software isolado.
+          </p>
+          <div class="grid gap-3 sm:grid-cols-3">
+            {technologyProofMetrics.slice(0, 3).map((metric) => (
+              <div class="mini-metric">
+                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-ink-500">{metric.value}</p>
+                <p class="mt-2 text-sm leading-6 text-ink-700">{metric.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-20">
+    <div class="site-container grid gap-10 lg:grid-cols-[0.84fr_1.16fr]">
+      <div class="space-y-4">
+        <span class="eyebrow">Camadas do metodo</span>
+        <h2>A tecnologia da Autha so faz sentido quando captura, processamento e decisao trabalham no mesmo raciocinio.</h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-3">
+        {technologyDecisionLayers.map((layer) => (
+          <article class="signal-card">
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-ink-500">{layer.eyebrow}</p>
+            <h3 class="mt-4">{layer.title}</h3>
+            <p class="mt-4">{layer.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface-section py-20">
+    <div class="site-container space-y-8">
+      <div class="space-y-4">
+        <span class="eyebrow">Provas de maturidade</span>
+        <h2>Os numeros importam aqui porque ajudam a mostrar que ha desenvolvimento proprio, repertorio e ganho tecnico verificavel.</h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+        {technologyProofMetrics.map((metric) => (
+          <article class="stat-card">
+            <p class="stat-value">{metric.value}</p>
+            <p class="mt-3 text-sm leading-6 text-ink-500">{metric.label}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="site-container grid gap-10 lg:grid-cols-[0.82fr_1.18fr]">
+      <div class="space-y-4">
+        <span class="eyebrow">Stack de leitura</span>
+        <h2>Equipamento, software e engenharia entram como conjunto, nao como lista de ferramentas.</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2">
+        {technologies.map((technology) => (
+          <article class="section-card">
+            <h3>{technology.name}</h3>
+            <p class="mt-4">{technology.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface-section py-20">
+    <div class="site-container grid gap-10 lg:grid-cols-[0.82fr_1.18fr]">
+      <div class="space-y-4">
+        <span class="eyebrow">O que isso muda</span>
+        <h2>Tecnologia premium so faz sentido quando ela melhora desfecho, reduz ruina e aumenta clareza para o cliente.</h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-3">
+        {technologyOutcomes.map((item) => (
+          <article class="section-card">
+            <h3>{item.title}</h3>
+            <p class="mt-4">{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="site-container grid gap-10 lg:grid-cols-[0.82fr_1.18fr]">
+      <div class="space-y-4">
+        <span class="eyebrow">Pipeline AuthaGrid</span>
+        <h2>O software proprietario vale como prova porque organiza uma sequencia tecnica real, nao um slogan de inovacao.</h2>
+        <p class="max-w-content-reading">
+          Em cidades medias, uma atualizacao manual pode consumir centenas de horas. O AuthaGrid mostra que a Autha desenvolveu metodo proprio para reduzir esse atrito e tornar a leitura mais robusta.
+        </p>
+      </div>
+      <div class="grid gap-4 md:grid-cols-2">
+        {authaGridPipeline.map((step, index) => (
+          <article class="section-card">
+            <p class="text-sm font-semibold uppercase tracking-[0.16em] text-ink-500">Etapa {index + 1}</p>
+            <h3 class="mt-4">{step.algorithm}</h3>
+            <p class="mt-3">{step.role}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface-section py-20">
+    <div class="site-container grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+      <div class="space-y-4">
+        <span class="eyebrow">Stack aplicada</span>
+        <h2>A autoridade tecnica da Autha aparece quando equipamento, software e automacao trabalham no mesmo raciocinio.</h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2">
+        {technologyStack.map((item) => (
+          <article class="section-card">
+            <h3>{item.name}</h3>
+            <p class="mt-3">{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ProofGallerySection
+    eyebrow="Tecnologia em operacao"
+    title="A sofisticacao tecnica da Autha fica mais crivel quando o acervo mostra instrumento, telemetria e campo em uso."
+    description="Esta camada ajuda a pagina de Tecnologias a fugir de uma vitrine abstrata. O foco continua sendo criterio, mas agora sustentado por material operacional real."
+    tags={["GNSS", "Drone enterprise", "Missao em voo", "Leitura aplicada"]}
+  />
+
+  <ContactBand />
+</BaseLayout>

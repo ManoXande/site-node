@@ -1,0 +1,74 @@
+---
+import { services } from "../../data/services";
+import { siteData } from "../../data/site";
+import { withBase } from "../../utils/paths";
+---
+
+<header class="sticky top-0 z-40 border-b border-white/5 bg-black/80 backdrop-blur-md">
+  <div class="site-container flex items-center justify-between gap-6 py-4">
+    <a href={withBase("/")} aria-label="Autha Engenharia e Mapeamento - pagina inicial" class="shrink-0">
+      <img
+        src={withBase("/assets/logo/marca-principal-1.png")}
+        alt="Logo Autha Engenharia e Mapeamento"
+        width="240"
+        height="62"
+        class="h-14 w-auto md:h-16 scale-[1.15] origin-left invert brightness-0 saturate-100"
+      />
+    </a>
+
+    <nav aria-label="Principal" class="hidden items-center gap-7 lg:flex">
+      <a class="nav-link" href={withBase("/")}>Home</a>
+      <details class="group relative">
+        <summary class="nav-link flex cursor-pointer list-none items-center gap-2">
+          Servicos
+          <span aria-hidden="true" class="text-xs transition-transform group-open:rotate-180">▾</span>
+        </summary>
+        <div class="absolute right-0 top-full mt-4 w-[22rem] rounded-2xl border border-white/10 bg-[#0A0A0A] p-4 shadow-soft">
+          <ul class="grid gap-2">
+            {services.map((service) => (
+              <li>
+                <a class="service-menu-link" href={withBase(`/servicos/${service.slug}/`)}>
+                  <span class="service-menu-title">{service.shortName}</span>
+                  <span class="service-menu-copy">{service.eyebrow}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </details>
+      <a class="nav-link" href={withBase("/tecnologias/")}>Tecnologias</a>
+      <a class="nav-link" href={withBase("/quem-somos/")}>Quem Somos</a>
+      <a class="nav-link" href={withBase("/contato/")}>Contato</a>
+    </nav>
+
+    <div class="hidden lg:block">
+      <a class="btn-primary" href={siteData.whatsAppUrl} target="_blank" rel="noreferrer">
+        Fale no WhatsApp
+      </a>
+    </div>
+
+    <details class="group relative lg:hidden">
+      <summary class="mobile-menu-button list-none">
+        Menu
+        <span aria-hidden="true" class="text-xs transition-transform group-open:rotate-180">▾</span>
+      </summary>
+      <div class="absolute inset-x-0 top-full border-b border-white/10 bg-[#0A0A0A] shadow-soft">
+        <div class="site-container grid gap-4 py-5">
+          <a class="mobile-nav-link" href={withBase("/")}>Home</a>
+          <a class="mobile-nav-link" href={withBase("/servicos/")}>Servicos</a>
+          {services.map((service) => (
+            <a class="mobile-nav-subtle" href={withBase(`/servicos/${service.slug}/`)}>
+              {service.shortName}
+            </a>
+          ))}
+          <a class="mobile-nav-link" href={withBase("/tecnologias/")}>Tecnologias</a>
+          <a class="mobile-nav-link" href={withBase("/quem-somos/")}>Quem Somos</a>
+          <a class="mobile-nav-link" href={withBase("/contato/")}>Contato</a>
+          <a class="btn-primary mt-2" href={siteData.whatsAppUrl} target="_blank" rel="noreferrer">
+            Fale no WhatsApp
+          </a>
+        </div>
+      </div>
+    </details>
+  </div>
+</header>

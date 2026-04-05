@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://manoxande.github.io/site-node/sitemap.xml

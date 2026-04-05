@@ -1,0 +1,63 @@
+---
+import { proofGallery } from "../../data/proof";
+import { withBase } from "../../utils/paths";
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  tags?: string[];
+}
+
+const {
+  eyebrow = "Prova de operacao real",
+  title = "Metodo, campo e tecnologia aparecem no site como evidencias, nao como alegacao abstrata.",
+  description = "O acervo real da Autha reforca uma leitura mais premium porque mostra criterio em operacao, nao apenas discurso de autoridade.",
+  tags = ["Campo real", "Drone + RTK", "GNSS", "Leitura territorial"],
+} = Astro.props;
+---
+
+<section class="bg-ink-900 py-20 text-white">
+  <div class="site-container space-y-10">
+    <div class="grid gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
+      <div class="space-y-4">
+        <span class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-white">
+          {eyebrow}
+        </span>
+        <h2 class="text-white">{title}</h2>
+      </div>
+      <div class="space-y-5">
+        <p class="max-w-content-reading text-base leading-7 text-white/78">{description}</p>
+        <div class="flex flex-wrap gap-3">
+          {tags.map((tag) => (
+            <span class="rounded-full border border-white/10 px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white/80">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+      {proofGallery.map((item) => (
+        <article class="proof-card">
+          <div class="overflow-hidden rounded-[1.35rem]">
+            <img
+              src={withBase(item.image)}
+              alt={item.alt}
+              width="432"
+              height="768"
+              loading="lazy"
+              class="aspect-[4/5] w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+            />
+          </div>
+          <div class="space-y-3 p-6">
+            <p class="proof-kicker">{item.eyebrow}</p>
+            <h3 class="text-[clamp(1.2rem,2.1vw,1.55rem)] text-white">{item.title}</h3>
+            <p class="text-sm leading-6 text-white/72">{item.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
